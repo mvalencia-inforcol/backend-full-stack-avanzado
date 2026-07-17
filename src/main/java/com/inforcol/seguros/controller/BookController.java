@@ -36,13 +36,21 @@ public class BookController {
 
     @GetMapping("/{id}")
     public Optional<BookModel> getBookById(@PathVariable Long id) {
+        log.info("BookController -> getBookById(id: " + id + ")");
         return bookService.getBook(id) ;
+    }
+
+    @GetMapping("/title/{title}")
+    public Optional<BookModel> getBookByTitle(@PathVariable String title) {
+        log.info("BookController -> getBookByTitle(title: " + title + ")");
+        return bookService.getBookByTitle(title) ;
     }
 
     @PostMapping
     public ResponseEntity<BookModel> createBook(
         @RequestBody BookModel book
     ) {
+        log.info("\nBookController -> \ncreateBook({\n  title: '" + book.getTitle() + "', \n  code: '" + book.getCode() + "'\n})");
         return ResponseEntity.ok(bookService.createBook(book));
     }
 
@@ -51,11 +59,13 @@ public class BookController {
         @PathVariable Long id, 
         @RequestBody BookModel book
     ) {
+        log.info("\nBookController -> \nupdateBook({\n  id: '" + book.getId() + "', \n  title: '" + book.getTitle() + "', \n  code: '" + book.getCode() + "'\n})");
         return ResponseEntity.ok(bookService.updateBook(id, book));
     }
 
     @DeleteMapping("/{id}")
     public Optional<BookModel> deleteBook(@PathVariable Long id) {
+        log.info("\nBookController -> \ndeleteBook(id: " + id + ")");
         return bookService.deleteBook(id);
     }
 

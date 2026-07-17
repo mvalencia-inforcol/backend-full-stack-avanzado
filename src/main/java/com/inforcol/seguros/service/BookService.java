@@ -23,6 +23,10 @@ public class BookService {
         return bookRepository.findById(id);
     }
 
+    public Optional<BookModel> getBookByTitle(String title) {
+        return bookRepository.findByTitle(title);
+    }
+
     public BookModel createBook(BookModel book) {
         return bookRepository.save(book);
     }
